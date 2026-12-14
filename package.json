@@ -1,0 +1,28 @@
+{
+  "name": "industrialist",
+  "version": "1.0.0",
+  "description": "Industrialist: a top-down factory building game",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --publish never",
+    "android:prepare": "node -e \"require('fs').rmSync('www',{recursive:true,force:true});require('fs').mkdirSync('www');require('fs').copyFileSync('mobile/index.html','www/index.html')\" && cap add android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.industrialist.game",
+    "productName": "Industrialist",
+    "files": ["electron/**", "pc/**", "build/icon.png"],
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis", "portable"] },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true }
+  }
+}
